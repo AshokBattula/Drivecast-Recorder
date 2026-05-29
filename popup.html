@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>DriveCast</span>
+      </div>
+
+      <button id="recordBtn" class="btn primary">● Record screen</button>
+      <button id="shotBtn" class="btn">⛶ Screenshot tab</button>
+
+      <div class="opts">
+        <label><input type="checkbox" id="mic" /> Microphone</label>
+        <label><input type="checkbox" id="sysaudio" /> System / tab audio</label>
+      </div>
+
+      <div id="linkBox" class="linkbox" style="display: none">
+        <div class="linklabel">Shareable link (anyone with the link)</div>
+        <div class="linkrow">
+          <input id="link" type="text" readonly />
+          <button id="copyBtn" class="copy">Copy</button>
+        </div>
+      </div>
+
+      <div id="status" class="status"></div>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>

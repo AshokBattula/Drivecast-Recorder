@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>DriveCast Preview</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="preview.css" />
+  </head>
+  <body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+      <header class="app-header">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <span class="logo-text">DriveCast</span>
+          <span class="badge">PREVIEW</span>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="player-section">
+          <div class="video-card">
+            <video id="videoPlayer" controls autoplay loop></video>
+            <div id="loader" class="loader-overlay">
+              <div class="spinner"></div>
+              <p>Loading your recording...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="status-card" id="statusCard">
+            <div class="status-header">
+              <span class="status-indicator" id="statusIcon"></span>
+              <h2 class="status-title" id="statusTitle">Loading state...</h2>
+            </div>
+            <p class="status-desc" id="statusDesc">Preparing preview details...</p>
+          </div>
+
+          <div class="upload-card" id="uploadCard" style="display: none;">
+            <h3 class="upload-title">⚡ Ready to Share?</h3>
+            <p class="upload-desc">Upload this recording to your Google Drive to get an instant shareable link, just like Jam.</p>
+            <button id="uploadBtn" class="btn btn-primary btn-glow flex-btn">
+              <span class="upload-btn-text">Create Share Link</span>
+              <div class="btn-spinner" id="uploadSpinner" style="display: none;"></div>
+            </button>
+            <p id="uploadError" class="upload-error" style="display: none;"></p>
+          </div>
+
+          <div class="control-group share-box" id="shareBox">
+            <label for="shareLink" class="input-label">Shareable Google Drive Link</label>
+            <div class="input-row">
+              <input id="shareLink" type="text" readonly value="Generating link..." />
+              <button id="copyBtn" class="btn btn-primary btn-glow">
+                <span class="btn-text">Copy Link</span>
+                <span class="btn-success-text" style="display: none;">Copied!</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="action-buttons">
+            <a id="driveBtn" href="#" target="_blank" class="btn btn-secondary flex-btn">
+              <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor" d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z"/>
+              </svg>
+              Open in Drive
+            </a>
+            <button id="downloadBtn" class="btn btn-secondary flex-btn">
+              <svg class="icon" viewBox="0 0 24 24" width="20" height="20">
+                <path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+              </svg>
+              Download File (.webm)
+            </button>
+          </div>
+
+          <div class="meta-card">
+            <h3 class="meta-title">File Details</h3>
+            <div class="meta-grid">
+              <div class="meta-label">Name</div>
+              <div class="meta-value" id="metaName">-</div>
+              <div class="meta-label">Type</div>
+              <div class="meta-value" id="metaType">Video (WebM / VP9)</div>
+              <div class="meta-label">Saved</div>
+              <div class="meta-value" id="metaSaved">Google Drive + Offline Storage</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script src="preview.js"></script>
+  </body>
+</html>
